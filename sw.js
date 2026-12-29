@@ -1,5 +1,5 @@
 // Guarda só os arquivos do site. Os dados vêm do Firebase e nunca passam por aqui.
-const C='diag-v1',F=['./','index.html','estilo.css','app.js','firebase-config.js','manifest.webmanifest','icone-192.png','ilustracao.svg'];
+const C='diag-v2',F=['./','index.html','estilo.css','app.js','relatorio.js','firebase-config.js','manifest.webmanifest','icone-192.png','ilustracao.svg'];
 self.addEventListener('install',v=>v.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',v=>v.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('diag-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',v=>{const u=new URL(v.request.url);if(v.request.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;
