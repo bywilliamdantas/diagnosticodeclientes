@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.pdf
+*.xls
+*.xlsx
+*.csv
+analise*.json
+backup*.json

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro"><head><meta charset="utf-8"><title>Diagnóstico de clientes</title>
+<meta name="description" content="Problemas, soluções e melhorias de conexão. Acesso restrito."><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Diagnóstico">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('diag-tema')||'claro'}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lato:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<style>
+/* Só o que não existe em estilo.css (o padrão visual, igual ao do painel Rota da equipe). */
+.mk svg{width:44px;height:44px}.mk2 svg{width:30px;height:30px}#login .lg{height:auto}
+.qdr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.qdr i{width:34px;height:34px;border-radius:8px;background:var(--fx)}.qdr .r{background:var(--C)}.qdr .g{background:var(--G)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:14px;color:var(--mu)}.lgd i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.ach{margin-bottom:16px}.ach h2{font-size:22px;line-height:1.2;margin-bottom:4px}.cb u.mix{display:flex}.cb u.mix i{border-radius:0}
+.ml{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px 28px;padding:16px 20px;border-top:1px solid var(--ln)}.ml h4{margin:0 0 4px;font-size:16px;font-weight:600}.ml p{margin-top:5px}.ml .cp{gap:8px;align-content:start}
+.pts label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}.pts input{width:20px;min-height:20px;accent-color:var(--bt)}.pts .ok{color:var(--mu);text-decoration:line-through}
+.gui{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px;padding:16px 20px;border-top:1px solid var(--ln)}.gui b{display:block;margin-bottom:3px;font-weight:600}.gui p{white-space:pre-line}
+.con{margin:12px 0 0;padding-left:22px}.con li{padding:4px 0}.con b{font-weight:600}
+#dg{width:min(860px,calc(100vw - 24px))}#dg .tbx{margin-top:8px}#dg h3{font-size:16px;margin-bottom:4px}
+@media (min-width:1000px){.w2{grid-column:span 2}}
+.cp label button.pri{color:var(--btx)!important}
+.fcp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0}.eqp>.tbx{border:0;border-top:1px solid var(--ln);border-radius:0}.gr button{min-height:38px;padding:4px 12px;font-size:15px}
+#msg{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:500;max-width:calc(100vw - 32px)}
+@media screen{#login h1{font-size:clamp(31px,calc(var(--u)*3.3),62px);white-space:nowrap}#login{overflow:auto}}
+@media screen and (max-width:860px){#msg{bottom:92px}}
+@media screen and (max-width:700px){.ml,.gui{grid-template-columns:minmax(0,1fr);padding:14px 16px}.qdr i{width:28px;height:28px}.tb td[data-r="Solução"],.tb td[data-r="Causas"]{grid-column:1/-1}}
+@media print{.lado,.topo,.subm,button,.an-fl,dialog,#msg{display:none!important}#app{display:block}.tb{width:100%}.tb td,.tb th{border-bottom:1px solid #ccd;text-align:left}}
+</style></head><body>
+<section id="login"><div class="lt"><div class="lm"><svg class="lg" viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb43c"/><stop offset=".75" stop-color="#ff8a00"/></linearGradient></defs><path d="M92 92 124 124" stroke="#ff8a00" stroke-width="20" stroke-linecap="round"/><circle cx="60" cy="60" r="54" fill="url(#ga)"/><circle cx="60" cy="60" r="41" fill="#14234f"/><path d="M29 63h13l8-23 14 41 9-18h18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Diagnóstico <b>de Clientes</b></h1></div><p>O que deu problema, o que resolveu e o que precisa melhorar.</p><button id="entrar"><span>Entrar com Google</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6.500 6.500 6.500-6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="ln2" id="l-t">Use a conta Google autorizada.</p><p id="l-m" role="status"></p></div><img src="ilustracao.svg" width="1570" height="900" alt="" decoding="async"></section>
+<div id="app" hidden>
+<header class="lado"><p class="mk"><svg  viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb43c"/><stop offset=".75" stop-color="#ff8a00"/></linearGradient></defs><path d="M92 92 124 124" stroke="#ff8a00" stroke-width="20" stroke-linecap="round"/><circle cx="60" cy="60" r="54" fill="url(#gb)"/><circle cx="60" cy="60" r="41" fill="#14234f"/><path d="M29 63h13l8-23 14 41 9-18h18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diagnóstico</span></p><nav aria-label="Telas"><button data-vai="geral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Geral</span></button><button data-vai="consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 14h-.8l-.3-.3a6.500 6.500 0 1 0-.7.7l.3.3v.8l5 5 1.500-1.500zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg><span>Consulta</span></button><button data-vai="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.700 0-8 1.300-8 4v2h16v-2c0-2.700-5.300-4-8-4z"/></svg><span>Clientes</span></button><button data-vai="problemas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg><span>Problemas</span></button><button data-vai="melhorias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6v-2H9zM12 2a7 7 0 0 0-4 12.700V17h8v-2.300A7 7 0 0 0 12 2z"/></svg><span>Melhorias</span></button><button data-vai="arquivos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z"/></svg><span>Arquivos</span></button></nav></header>
+<div class="topo"><p class="mk2"><svg  viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb43c"/><stop offset=".75" stop-color="#ff8a00"/></linearGradient></defs><path d="M92 92 124 124" stroke="#ff8a00" stroke-width="20" stroke-linecap="round"/><circle cx="60" cy="60" r="54" fill="url(#gc)"/><circle cx="60" cy="60" r="41" fill="#14234f"/><path d="M29 63h13l8-23 14 41 9-18h18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diagnóstico</span></p><label class="bus" id="bus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="q" type="search" aria-label="Buscar"></label><div class="pef"><span id="quem"></span><div><button id="tema">Tema escuro</button><button id="sair">Sair</button></div></div></div>
+<aside class="subm" id="subm" aria-label="Opções da tela"></aside>
+<main id="tela"></main></div>
+<dialog id="dg"></dialog><div id="msg" role="status" hidden></div>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body></html>
